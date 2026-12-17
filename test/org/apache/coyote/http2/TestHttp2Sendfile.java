@@ -138,7 +138,7 @@ public class TestHttp2Sendfile extends Http2TestBase {
         s.setSoTimeout(500);
         try {
             while (true) {
-                parser.readFrame();
+                parser.readFrame(true);
             }
         } catch (SocketTimeoutException e) {
             // Server is idle, waiting for window
@@ -159,7 +159,7 @@ public class TestHttp2Sendfile extends Http2TestBase {
         while (!ended && frames++ < 100) {
             output.clearTrace();
             try {
-                parser.readFrame();
+                parser.readFrame(true);
             } catch (IOException ioe) {
                 Assert.fail("Connection closed before the response was complete. Trace so far: " + trace + " " + ioe);
             }
@@ -183,7 +183,7 @@ public class TestHttp2Sendfile extends Http2TestBase {
         // Read the headers and a few data frames so we know sendfile is under way
         for (int i = 0; i < 5; i++) {
             output.clearTrace();
-            parser.readFrame();
+            parser.readFrame(true);
         }
 
         // Cancel the stream. Do not return any window to the server for the data received.
@@ -193,7 +193,7 @@ public class TestHttp2Sendfile extends Http2TestBase {
         s.setSoTimeout(1000);
         try {
             while (true) {
-                parser.readFrame();
+                parser.readFrame(true);
             }
         } catch (SocketTimeoutException e) {
             // Server is idle
@@ -211,7 +211,7 @@ public class TestHttp2Sendfile extends Http2TestBase {
         while (!ended && frames++ < 100) {
             output.clearTrace();
             try {
-                parser.readFrame();
+                parser.readFrame(true);
             } catch (IOException ioe) {
                 Assert.fail("Connection closed before the response was complete. Trace so far: " + trace + " " + ioe);
             }
